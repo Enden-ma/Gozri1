@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOZERI1</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#16161a">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="top-left">
+            <div class="brand">
+                <img src="icon.png" alt="" class="brand-logo">
+                <h1>GOZERI1</h1>
+            </div>
+
+            <div class="global-param">
+                <div class="param-labels">
+                    <span>MASTER BPM</span>
+                    <input type="number" id="bpmVal" class="val-input frameless" value="135" min="60" max="200">
+                </div>
+                <input type="range" id="bpmInput" class="fader" min="60" max="200" value="135">
+            </div>
+
+            <div class="global-param">
+                <div class="param-labels">
+                    <span>DURATION </span>
+                    <input type="number" id="timeVal" class="val-input frameless" value="16" min="4" max="60">
+                </div>
+                <input type="range" id="timeInput" class="fader" min="4" max="60" value="16" step="2">
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="controls">
+                <label class="btn upload-btn">
+                    LOAD SOURCE
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </label>
+
+                <div class="divider"></div>
+
+                <div class="param">
+                    <span>ALGORITHM PRESET</span>
+                    <select id="presetInput"></select>
+                </div>
+
+                <div class="tweak-panel">
+                    <p class="panel-title">MANUAL OVERRIDES</p>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>CLARITY (WAVE)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valClarity" class="val-input small" value="0" min="0"
+                                    max="100">
+                                <span class="reset-btn" data-target="modClarity">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modClarity" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>ABERRATION (PULSE)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valAberration" class="val-input small" value="0" min="0"
+                                    max="100">
+                                <span class="reset-btn" data-target="modAberration">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modAberration" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>GEOMETRY (BOTH)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valGeometry" class="val-input small" value="0" min="0"
+                                    max="100">
+                                <span class="reset-btn" data-target="modGeometry">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modGeometry" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>TONAL INVERT (WAVE)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valTonal" class="val-input small" value="0" min="0" max="100">
+                                <span class="reset-btn" data-target="modTonal">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modTonal" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>ARTIFACTS (PULSE)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valArtifacts" class="val-input small" value="0" min="0"
+                                    max="100">
+                                <span class="reset-btn" data-target="modArtifacts">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modArtifacts" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>SHAPE MASK (ISO)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valShape" class="val-input small" value="0" min="0" max="100">
+                                <span class="reset-btn" data-target="modShape">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modShape" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>ACID FLOW (ENDLESS)</span>
+                            <div class="param-actions">
+                                <input type="number" id="valAcid" class="val-input small" value="0" min="0" max="100">
+                                <span class="reset-btn" data-target="modAcid">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modAcid" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>FRAG QUANTITY</span>
+                            <div class="param-actions">
+                                <input type="number" id="valFragCount" class="val-input small" value="0" min="0"
+                                    max="100">
+                                <span class="reset-btn" data-target="modFragCount">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modFragCount" class="fader tweak-slider" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="param override-param">
+                        <div class="param-labels">
+                            <span>FRAG PRESENCE</span>
+                            <div class="param-actions">
+                                <input type="number" id="valFragAlpha" class="val-input small" value="0" min="0"
+                                    max="100">
+                                <span class="reset-btn" data-target="modFragAlpha">X</span>
+                            </div>
+                        </div>
+                        <input type="range" id="modFragAlpha" class="fader tweak-slider" min="0" max="100" value="0">
+                        <label class="btn upload-btn fragment-btn">
+                            LOAD FRAG SOURCE
+                            <input type="file" id="fragmentInput" accept="image/*" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <main class="stage">
+                <canvas id="renderCanvas"></canvas>
+            </main>
+
+            <div class="render-panel">
+                <button id="renderBtn" class="btn render-btn" disabled>
+                    <span class="btn-text">RENDER MP4</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
